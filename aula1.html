@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula 1 - Acendendo um LED | Robotic Nexus</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #0a0f1e; color: #fff; line-height: 1.6; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #0d1326; }
+.logo { font-size: 20px; font-weight: bold; }
+.logo span { color: #ff7a1a; }
+header a { color: #ff7a1a; text-decoration: none; font-weight: bold; }
+main { padding: 24px 16px; }
+h1 { font-size: 26px; margin-bottom: 8px; }
+h2 { font-size: 20px; color: #ff7a1a; margin: 28px 0 10px; }
+p, li { color: #c8d0e8; font-size: 16px; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 8px; }
+.caixa { background: #111833; border: 1px solid #1f2a4d; border-radius: 12px; padding: 14px; margin-top: 10px; }
+pre { background: #050814; border: 1px solid #1f2a4d; border-radius: 10px; padding: 14px; overflow-x: auto; color: #7fe0a0; font-size: 14px; }
+.botao { display: inline-block; margin-top: 28px; padding: 14px 28px; background: linear-gradient(90deg, #ff6a00, #ff9a3c); color: #fff; font-weight: bold; border-radius: 30px; text-decoration: none; }
+footer { text-align: center; padding: 20px; background: #0d1326; color: #9aa5c8; font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Robotic <span>Nexus</span></div>
+  <a href="index.html">Início</a>
+</header>
+
+<main>
+  <h1>Aula 1: Acendendo um LED</h1>
+  <p>Nesta primeira aula você vai aprender o básico do Arduino fazendo um LED piscar.</p>
+
+  <h2>Materiais</h2>
+  <div class="caixa">
+    <ul>
+      <li>1 placa Arduino Uno</li>
+      <li>1 LED (qualquer cor)</li>
+      <li>1 resistor de 220 ohms</li>
+      <li>2 fios (jumpers)</li>
+      <li>1 protoboard</li>
+      <li>1 cabo USB</li>
+    </ul>
+  </div>
+
+  <h2>Montagem</h2>
+  <ol>
+    <li>Encaixe o LED na protoboard. A perninha mais longa é o positivo.</li>
+    <li>Ligue o resistor na perninha longa do LED.</li>
+    <li>Ligue o outro lado do resistor, com um fio, no pino 13 do Arduino.</li>
+    <li>Ligue a perninha curta do LED, com outro fio, no pino GND do Arduino.</li>
+    <li>Conecte o Arduino ao computador com o cabo USB.</li>
+  </ol>
+
+  <h2>Código</h2>
+  <p>Cole este código na IDE do Arduino e envie para a placa:</p>
+<pre>void setup() {
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(13, HIGH);
+  delay(1000);
+  digitalWrite(13, LOW);
+  delay(1000);
+}</pre>
+
+  <h2>Como funciona</h2>
+  <p>O pinMode diz que o pino 13 vai mandar energia. O digitalWrite HIGH liga o LED e o LOW desliga. O delay espera 1000 milissegundos, ou seja, 1 segundo, entre cada mudança.</p>
+
+  <a href="index.html" class="botao">Voltar ao início</a>
+</main>
+
+<footer>&copy; 2026 Robotic Nexus</footer>
+
+</body>
+</html>
