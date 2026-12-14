@@ -23,6 +23,11 @@ h2 { text-align: center; text-transform: uppercase; margin: 32px 0 18px; font-si
 .cartao .foto { height: 70px; border-radius: 8px; background: linear-gradient(135deg, #2a3b7a, #ff7a1a); margin-bottom: 8px; }
 .cartao small { color: #9aa5c8; font-size: 12px; }
 .cartao strong { display: block; margin-top: 4px; font-size: 14px; }
+.aulas { padding: 0 12px; }
+.aula { display: block; background: #111833; border: 1px solid #ff7a1a; border-radius: 12px; padding: 16px; color: #fff; text-decoration: none; }
+.aula small { color: #ff9a3c; font-size: 12px; text-transform: uppercase; }
+.aula strong { display: block; margin: 4px 0; font-size: 18px; }
+.aula span { color: #c8d0e8; font-size: 14px; }
 .solucoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px 30px; }
 .solucoes a { text-align: center; padding: 14px; background: #111833; border: 1px solid #1f2a4d; border-radius: 25px; color: #fff; text-decoration: none; font-weight: bold; }
 .solucoes a:first-child { border-color: #ff7a1a; }
@@ -40,8 +45,17 @@ footer { text-align: center; padding: 20px; background: #0d1326; color: #9aa5c8;
 <section class="hero">
   <h1>Revolucionando o futuro com robótica avançada</h1>
   <p>Descubra soluções de automação e as inovações robóticas para impulsionar o seu aprendizado.</p>
-  <a href="#inovacoes" class="botao">Ver inovações</a>
+  <a href="#aulas" class="botao">Ver aulas</a>
 </section>
+
+<h2 id="aulas">Aulas de Arduino</h2>
+<div class="aulas">
+  <a href="aula1.html" class="aula">
+    <small>Aula 1</small>
+    <strong>Acendendo um LED</strong>
+    <span>Aprenda o básico do Arduino fazendo um LED piscar.</span>
+  </a>
+</div>
 
 <h2 id="inovacoes">Últimas inovações</h2>
 <div class="cartoes">
