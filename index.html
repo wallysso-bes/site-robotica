@@ -28,9 +28,15 @@ h2 { text-align: center; text-transform: uppercase; margin: 32px 0 18px; font-si
 .aula small { color: #ff9a3c; font-size: 12px; text-transform: uppercase; }
 .aula strong { display: block; margin: 4px 0; font-size: 18px; }
 .aula span { color: #c8d0e8; font-size: 14px; }
-.solucoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px 30px; }
-.solucoes a { text-align: center; padding: 14px; background: #111833; border: 1px solid #1f2a4d; border-radius: 25px; color: #fff; text-decoration: none; font-weight: bold; }
-.solucoes a:first-child { border-color: #ff7a1a; }
+.solucoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px 16px; }
+.solucoes button { padding: 14px; background: #111833; border: 1px solid #1f2a4d; border-radius: 25px; color: #fff; font-weight: bold; font-size: 15px; cursor: pointer; }
+.solucoes button.ativo { border-color: #ff7a1a; background: #1b2347; }
+.exemplo { margin: 0 12px 30px; background: #111833; border: 1px solid #ff7a1a; border-radius: 14px; padding: 18px; display: none; }
+.exemplo.aberto { display: block; }
+.exemplo .imagem { height: 140px; border-radius: 10px; background: linear-gradient(135deg, #1b2a5a, #ff7a1a); display: flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 14px; }
+.exemplo h3 { font-size: 20px; color: #ff9a3c; margin-bottom: 8px; }
+.exemplo p { color: #c8d0e8; font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+.exemplo .dica { background: #0a0f1e; border-left: 3px solid #ff7a1a; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
 footer { text-align: center; padding: 20px; background: #0d1326; color: #9aa5c8; font-size: 13px; }
 </style>
 </head>
@@ -71,13 +77,53 @@ footer { text-align: center; padding: 20px; background: #0d1326; color: #9aa5c8;
 
 <h2>Soluções de automação</h2>
 <div class="solucoes">
-  <a href="#">Manufatura</a>
-  <a href="#">Logística Inteligente</a>
-  <a href="#">Saúde</a>
-  <a href="#">Ver Todas</a>
+  <button onclick="mostrar('manufatura', this)">Manufatura</button>
+  <button onclick="mostrar('logistica', this)">Logística Inteligente</button>
+  <button onclick="mostrar('saude', this)">Saúde</button>
+  <button onclick="mostrar('todas', this)">Ver Todas</button>
+</div>
+
+<div class="exemplo" id="manufatura">
+  <div class="imagem">&#129470;</div>
+  <h3>Manufatura</h3>
+  <p>Exemplo: um braço robótico numa fábrica de celulares pega cada peça e encaixa no lugar certo, milhares de vezes por dia, sem se cansar e sempre com a mesma precisão.</p>
+  <p class="dica">Ligado ao Arduino: um sensor pode contar quantas peças passaram pela esteira, usando a mesma lógica do botão da aula 2.</p>
+</div>
+
+<div class="exemplo" id="logistica">
+  <div class="imagem">&#128666;</div>
+  <h3>Logística Inteligente</h3>
+  <p>Exemplo: num depósito, pequenos robôs seguem linhas no chão, pegam as caixas e levam até o caminhão certo. Eles desviam sozinhos de obstáculos.</p>
+  <p class="dica">Ligado ao Arduino: o seu carrinho de robótica usa a mesma ideia, com sensores para seguir linha e desviar de obstáculos.</p>
+</div>
+
+<div class="exemplo" id="saude">
+  <div class="imagem">&#127973;</div>
+  <h3>Saúde</h3>
+  <p>Exemplo: em hospitais, robôs ajudam a levar medicamentos e materiais entre os andares, e braços robóticos auxiliam médicos em cirurgias delicadas, com movimentos bem precisos.</p>
+  <p class="dica">Ligado ao Arduino: um sensor de temperatura ligado a um LED pode avisar quando algo esquenta demais, parecido com o que fazemos na aula 1.</p>
+</div>
+
+<div class="exemplo" id="todas">
+  <div class="imagem">&#129302;</div>
+  <h3>Todas as soluções</h3>
+  <p>A automação está em todo lugar: fábricas que montam produtos, depósitos que organizam entregas, hospitais que cuidam de pacientes, fazendas com drones e até casas com luzes que acendem sozinhas.</p>
+  <p class="dica">Toque em cada botão acima para ver um exemplo de cada área.</p>
 </div>
 
 <footer>&copy; 2026 Robotic Nexus</footer>
+
+<script>
+function mostrar(id, botao) {
+  var exemplos = document.querySelectorAll('.exemplo');
+  var botoes = document.querySelectorAll('.solucoes button');
+  exemplos.forEach(function(e) { e.classList.remove('aberto'); });
+  botoes.forEach(function(b) { b.classList.remove('ativo'); });
+  document.getElementById(id).classList.add('aberto');
+  botao.classList.add('ativo');
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
 
 </body>
 </html>
