@@ -55,7 +55,7 @@ tr:last-child td{border-bottom:0}
 
   <div id="dono-bloqueio">
     <h2>Entrada do dono</h2>
-    <p>Este é o link novo que junta a Área do dono e o Painel da Equipe. Para ver os botões, entre com a conta do dono. Aluno não entra aqui.</p>
+    <p>Este é o link novo que junta a Área do dono e o Painel da Equipe. Para ver tudo do dono — atalhos, resumo e planilha de controle — entre com a conta do dono. Aluno não entra aqui.</p>
     <form id="form-dono">
       <label for="dono-email">E-mail do dono</label>
       <input id="dono-email" type="email" autocomplete="email" placeholder="E-mail do dono" required>
@@ -70,19 +70,66 @@ tr:last-child td{border-bottom:0}
 
   <div id="dono-conteudo">
   <div id="dono-topo">
-    <p>Área do dono e Painel da Equipe juntos, senhor, neste link só.</p>
+    <p>Tudo do dono do site num link só, senhor: Área do dono e Painel da Equipe juntos aqui — o site, os logins dos alunos, o progresso, o resumo, a planilha de controle e os painéis.</p>
     <button class="botao sec" id="dono-sair" type="button">Sair</button>
   </div>
 
+  <div class="dono-aviso">
+    <p><strong>Como funciona:</strong> esta página é só de atalhos. Os dados dos alunos só abrem com o login Google do dono, nas telas oficiais do Firebase. A senha de aluno ninguém vê, nem o dono: ela fica protegida pelo Firebase. Os painéis do Firebase e do GitHub já só abrem com as contas do dono, mesmo que alguém ache este endereço. E o Jarvis só entra aqui quando o Wallysson pede. Guarde este endereço só para você.</p>
+  </div>
+
+  <h2>Atalhos do dono</h2>
   <div class="dono-grade">
-    <a class="dono-cartao" href="dono.html">Área do dono</a>
-    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/actions" target="_blank" rel="noopener noreferrer">Painel da Equipe</a>
-    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/issues" target="_blank" rel="noopener noreferrer">Avisos e problemas</a>
+    <a class="dono-cartao" href="index.html">Abrir o site</a>
+    <a class="dono-cartao" href="login.html">Tela de login</a>
+    <a class="dono-cartao" href="seguranca.html">Página de segurança</a>
     <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/authentication/users" target="_blank" rel="noopener noreferrer">Logins dos alunos</a>
     <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/firestore/databases/-default-/data" target="_blank" rel="noopener noreferrer">Progresso dos alunos</a>
-    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica" target="_blank" rel="noopener noreferrer">Arquivos no GitHub</a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/overview" target="_blank" rel="noopener noreferrer">Painel do Firebase</a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica" target="_blank" rel="noopener noreferrer">Arquivos do site no GitHub</a>
+    <a class="dono-cartao" href="dono.html">Área do dono</a>
     <a class="dono-cartao" href="index.html">Início</a>
   </div>
+
+  <h2>Painel da Equipe</h2>
+  <p>O vigia automático do site, tudo neste mesmo link. Ele confere as páginas, as 7 aulas e os links quando chega código novo, abre o site publicado a cada 6 horas para ver se está respondendo, avisa pedidos parados e resume os problemas abertos. Ele só lê e comenta: nunca apaga, nunca fecha nada sozinho e nunca mexe no site.</p>
+  <div class="dono-grade">
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/actions" target="_blank" rel="noopener noreferrer">Painel da Equipe</a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/issues" target="_blank" rel="noopener noreferrer">Avisos e problemas</a>
+  </div>
+
+  <h2>Resumo do dono</h2>
+  <div class="resumo">
+    <p><strong>Contas que mandam no site:</strong> GitHub <strong>wallysso-bes</strong> (arquivos do site) e Google <strong>saleswallysson52@gmail.com</strong> (logins e progresso no Firebase gratuito, sem cartão).</p>
+  </div>
+  <ul>
+    <li><strong>Segurança valendo:</strong> cada aluno só lê e grava o próprio progresso; tentar ler o de outro é bloqueado. Nenhuma senha ou chave secreta no código, só a configuração pública do Firebase.</li>
+    <li><strong>Cuidados:</strong> não apagar o repositório site-robotica nem o projeto Robotic Nexus do Firebase, porque derruba o site ou os logins. Manter a verificação em duas etapas na conta Google.</li>
+    <li><strong>Cópia de segurança:</strong> o site inteiro fica guardado em arquivo com o Jarvis (site-robotica-melhorado.zip). Guardar também no Google Drive ou no celular, se quiser uma cópia a mais.</li>
+    <li><strong>Aluno esqueceu a senha:</strong> ele usa "Esqueci a minha senha" na tela de login. O dono nunca pede nem recebe senha de aluno.</li>
+  </ul>
+
+  <h2>Planilha de controle do site</h2>
+  <div class="tabela-caixa">
+    <table>
+      <thead>
+        <tr><th>Parte do site</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Site no ar, celular e computador</td><td class="estado">Concluído</td></tr>
+        <tr><td>7 aulas de Arduino com código para copiar</td><td class="estado">Concluído</td></tr>
+        <tr><td>Login de verdade, conta para cada aluno</td><td class="estado">Ativado</td></tr>
+        <tr><td>Abrir o link vai direto para o login</td><td class="estado">Ativado</td></tr>
+        <tr><td>Banco de progresso dos alunos</td><td class="estado">Ativado</td></tr>
+        <tr><td>Cada aluno só acessa o próprio progresso</td><td class="estado">Ativado</td></tr>
+        <tr><td>Página de segurança para o aluno</td><td class="estado">Concluído</td></tr>
+        <tr><td>Cópia de segurança do site inteiro</td><td class="estado">Concluído</td></tr>
+        <tr><td>Área do dono restrita, só dono e Jarvis</td><td class="estado">Ativado</td></tr>
+        <tr><td>Painel da Equipe vigiando o site</td><td class="estado">Ativado</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Esta planilha é só o resumo do estado do site. Nome, e-mail e progresso de aluno ficam só nos painéis oficiais do Firebase, nos atalhos acima, e só abrem com o login Google do dono.</p>
   </div>
 </main>
 </div>
