@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robotic Nexus: aulas de Arduino e robótica em português simples, para celular e computador.">
+<title>Aula 3 - Sensor de luz acendendo o LED | Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main>
+  <h1>Aula 3: Sensor de luz acendendo o LED</h1>
+  <div class="resumo"><strong>Objetivo:</strong> Usar um sensor de luz (LDR) para o LED acender sozinho no escuro e apagar no claro, igual à luz automática da rua.</div>
+
+  <h2>Materiais</h2>
+  <div class="caixa">
+    <ul>
+      <li>1 placa Arduino Uno</li>
+      <li>1 sensor de luz (LDR)</li>
+      <li>1 resistor de 10 mil ohms (para o sensor)</li>
+      <li>1 LED e 1 resistor de 220 ohms</li>
+      <li>Fios, protoboard e cabo USB</li>
+    </ul>
+  </div>
+
+  <h2>Montagem, fio por fio</h2>
+  <ol>
+    <li>Monte o LED como na aula 1, no pino 13, com resistor de 220 ohms.</li>
+    <li>Encaixe o sensor de luz na protoboard. Ele não tem lado certo.</li>
+    <li>Ligue uma perninha do sensor no pino 5V.</li>
+    <li>Ligue a outra perninha do sensor no pino A0. A0 é uma entrada que mede valores, não só ligado e desligado.</li>
+    <li>Na mesma perninha do A0, ligue o resistor de 10 mil ohms até o GND.</li>
+  </ol>
+  <div class="aviso"><strong>Cuidado:</strong> Teste cobrindo o sensor com a mão: o LED deve acender. Se acender no claro e apagar no escuro, troque o sinal de menor por maior no código.</div>
+
+  <h2>Código completo</h2>
+  <p>Toque em "Copiar código", cole no programa do Arduino e envie para a placa:</p>
+  <div class="codigo-caixa">
+    <button class="copiar" onclick="copiarCodigo(this)">Copiar código</button>
+    <pre>int sensor = A0;
+int led = 13;
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int luz = analogRead(sensor);
+  Serial.println(luz);
+
+  if (luz &lt; 400) {
+    digitalWrite(led, HIGH);
+  } else {
+    digitalWrite(led, LOW);
+  }
+  delay(200);
+}</pre>
+  </div>
+
+  <h2>Explicação de cada parte</h2>
+  <p><strong>analogRead(sensor)</strong> mede a luz e devolve um número de 0 a 1023. Quanto maior, mais luz.</p>
+  <p><strong>Serial.begin(9600) e Serial.println(luz)</strong> mostram o número da luz no Monitor Serial do programa do Arduino, para você enxergar o que o sensor vê.</p>
+  <p><strong>if (luz &lt; 400)</strong> se o número ficar abaixo de 400, está escuro e o LED acende. Se o seu quarto for mais claro ou mais escuro, mude esse número.</p>
+  <p><strong>delay(200)</strong> espera um pouquinho entre cada leitura, para não piscar à toa.</p>
+
+  <button class="botao marcar" id="botao-feita" onclick="marcarFeita(3, this)">Marcar aula como concluída</button>
+
+  <div class="navegacao">
+    <a href="aula2.html" class="botao sec">&larr; Aula anterior</a>
+    <a href="index.html#aulas" class="botao sec">Todas as aulas</a>
+    <a href="aula4.html" class="botao">Próxima aula &rarr;</a>
+  </div>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<script src="script.js"></script>
+<script>atualizarBotaoFeita(3, document.getElementById('botao-feita'));</script>
+</body>
+</html>

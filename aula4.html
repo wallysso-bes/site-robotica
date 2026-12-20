@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robotic Nexus: aulas de Arduino e robótica em português simples, para celular e computador.">
+<title>Aula 4 - Buzzer tocando notas | Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main>
+  <h1>Aula 4: Buzzer tocando notas</h1>
+  <div class="resumo"><strong>Objetivo:</strong> Fazer um buzzer (uma pecinha que apita) tocar notas musicais e uma musiquinha curta.</div>
+
+  <h2>Materiais</h2>
+  <div class="caixa">
+    <ul>
+      <li>1 placa Arduino Uno</li>
+      <li>1 buzzer passivo (o que precisa de código para mudar o som)</li>
+      <li>2 fios (jumpers)</li>
+      <li>Protoboard e cabo USB</li>
+    </ul>
+  </div>
+
+  <h2>Montagem, fio por fio</h2>
+  <ol>
+    <li>Encaixe o buzzer na protoboard. Se ele tiver sinal de mais (+), esse lado é o positivo.</li>
+    <li>Ligue o lado positivo do buzzer, com um fio, no pino 8 do Arduino.</li>
+    <li>Ligue o outro lado do buzzer, com um fio, no GND.</li>
+  </ol>
+  <div class="aviso"><strong>Cuidado:</strong> Use buzzer passivo. O buzzer ativo só apita num som só e não muda de nota com esse código.</div>
+
+  <h2>Código completo</h2>
+  <p>Toque em "Copiar código", cole no programa do Arduino e envie para a placa:</p>
+  <div class="codigo-caixa">
+    <button class="copiar" onclick="copiarCodigo(this)">Copiar código</button>
+    <pre>int buzzer = 8;
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+}
+
+void loop() {
+  tone(buzzer, 262, 400);
+  delay(450);
+  tone(buzzer, 330, 400);
+  delay(450);
+  tone(buzzer, 392, 400);
+  delay(450);
+  tone(buzzer, 523, 700);
+  delay(1500);
+}</pre>
+  </div>
+
+  <h2>Explicação de cada parte</h2>
+  <p><strong>tone(buzzer, 262, 400)</strong> toca um som no pino do buzzer. O 262 é a nota dó, e o 400 é o tempo do som em milissegundos.</p>
+  <p><strong>330, 392 e 523</strong> são as notas mi, sol e dó mais agudo. Mudando o número, muda a nota.</p>
+  <p><strong>delay(450)</strong> espera um pouco entre uma nota e outra, para não embolar.</p>
+  <p><strong>delay(1500)</strong> no final, espera mais tempo antes de repetir a musiquinha.</p>
+
+  <button class="botao marcar" id="botao-feita" onclick="marcarFeita(4, this)">Marcar aula como concluída</button>
+
+  <div class="navegacao">
+    <a href="aula3.html" class="botao sec">&larr; Aula anterior</a>
+    <a href="index.html#aulas" class="botao sec">Todas as aulas</a>
+    <a href="aula5.html" class="botao">Próxima aula &rarr;</a>
+  </div>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<script src="script.js"></script>
+<script>atualizarBotaoFeita(4, document.getElementById('botao-feita'));</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robotic Nexus: aulas de Arduino e robótica em português simples, para celular e computador.">
+<title>Aula 6 - Sensor ultrassônico medindo distância | Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main>
+  <h1>Aula 6: Sensor ultrassônico medindo distância</h1>
+  <div class="resumo"><strong>Objetivo:</strong> Medir a distância até uma parede ou objeto usando som que a gente não escuta, igual ao sensor de ré do carro. É o sensor que o carrinho usa para desviar de obstáculos.</div>
+
+  <h2>Materiais</h2>
+  <div class="caixa">
+    <ul>
+      <li>1 placa Arduino Uno</li>
+      <li>1 sensor ultrassônico HC-SR04</li>
+      <li>1 LED e 1 resistor de 220 ohms (para o alerta)</li>
+      <li>Fios, protoboard e cabo USB</li>
+    </ul>
+  </div>
+
+  <h2>Montagem, fio por fio</h2>
+  <ol>
+    <li>O sensor tem 4 pinos: VCC, Trig, Echo e GND, escritos nele.</li>
+    <li>Ligue o VCC no pino 5V do Arduino.</li>
+    <li>Ligue o GND do sensor no GND do Arduino.</li>
+    <li>Ligue o Trig no pino 10. Trig é quem manda o som sair.</li>
+    <li>Ligue o Echo no pino 11. Echo é quem escuta o som voltar.</li>
+    <li>Monte o LED no pino 13, como na aula 1, para servir de alerta.</li>
+  </ol>
+  <div class="aviso"><strong>Cuidado:</strong> O sensor mede bem de uns 2 centímetros até uns 3 metros. Superfície macia, como pano, pode confundir a leitura.</div>
+
+  <h2>Código completo</h2>
+  <p>Toque em "Copiar código", cole no programa do Arduino e envie para a placa:</p>
+  <div class="codigo-caixa">
+    <button class="copiar" onclick="copiarCodigo(this)">Copiar código</button>
+    <pre>int trig = 10;
+int echo = 11;
+int led = 13;
+
+void setup() {
+  pinMode(trig, OUTPUT);
+  pinMode(echo, INPUT);
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trig, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+
+  long tempo = pulseIn(echo, HIGH);
+  long distancia = tempo * 0.034 / 2;
+
+  Serial.print(&quot;Distancia: &quot;);
+  Serial.print(distancia);
+  Serial.println(&quot; cm&quot;);
+
+  if (distancia &gt; 0 &amp;&amp; distancia &lt; 20) {
+    digitalWrite(led, HIGH);
+  } else {
+    digitalWrite(led, LOW);
+  }
+  delay(300);
+}</pre>
+  </div>
+
+  <h2>Explicação de cada parte</h2>
+  <p><strong>o pulso no Trig</strong> o código liga o Trig por um instante bem curtinho. Isso faz o sensor soltar um som que a gente não escuta.</p>
+  <p><strong>pulseIn(echo, HIGH)</strong> mede quanto tempo o som demorou para bater no objeto e voltar.</p>
+  <p><strong>tempo * 0.034 / 2</strong> transforma o tempo em centímetros. Divide por 2 porque o som foi e voltou.</p>
+  <p><strong>if (distancia &lt; 20)</strong> se o objeto estiver a menos de 20 centímetros, o LED acende como alerta.</p>
+  <p><strong>Serial.print</strong> mostra a distância no Monitor Serial, para você acompanhar os números.</p>
+
+  <button class="botao marcar" id="botao-feita" onclick="marcarFeita(6, this)">Marcar aula como concluída</button>
+
+  <div class="navegacao">
+    <a href="aula5.html" class="botao sec">&larr; Aula anterior</a>
+    <a href="index.html#aulas" class="botao sec">Todas as aulas</a>
+    <a href="aula7.html" class="botao">Próxima aula &rarr;</a>
+  </div>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<script src="script.js"></script>
+<script>atualizarBotaoFeita(6, document.getElementById('botao-feita'));</script>
+</body>
+</html>

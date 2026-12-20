@@ -3,127 +3,129 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robotic Nexus</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Arial, sans-serif; background: #0a0f1e; color: #fff; }
-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #0d1326; }
-.menu { font-size: 26px; cursor: pointer; }
-.logo { font-size: 20px; font-weight: bold; color: #fff; }
-.logo span { color: #ff7a1a; }
-.icones { display: flex; gap: 10px; }
-.icones div { width: 38px; height: 38px; border-radius: 50%; background: #1a2240; display: flex; align-items: center; justify-content: center; }
-.hero { padding: 40px 16px; background: linear-gradient(135deg, #0d1b3a, #1b2a5a, #0a0f1e); }
-.hero h1 { font-size: 30px; line-height: 1.2; margin-bottom: 14px; text-transform: uppercase; }
-.hero p { font-size: 15px; color: #c8d0e8; margin-bottom: 22px; }
-.botao { display: inline-block; padding: 14px 28px; background: linear-gradient(90deg, #ff6a00, #ff9a3c); color: #fff; font-weight: bold; border-radius: 30px; text-decoration: none; text-transform: uppercase; }
-h2 { text-align: center; text-transform: uppercase; margin: 32px 0 18px; font-size: 22px; }
-.cartoes { display: flex; gap: 10px; padding: 0 12px; }
-.cartao { flex: 1; background: #111833; border: 1px solid #1f2a4d; border-radius: 12px; padding: 10px; }
-.cartao .foto { height: 70px; border-radius: 8px; background: linear-gradient(135deg, #2a3b7a, #ff7a1a); margin-bottom: 8px; }
-.cartao small { color: #9aa5c8; font-size: 12px; }
-.cartao strong { display: block; margin-top: 4px; font-size: 14px; }
-.aulas { padding: 0 12px; }
-.aula { display: block; background: #111833; border: 1px solid #ff7a1a; border-radius: 12px; padding: 16px; color: #fff; text-decoration: none; margin-bottom: 12px; }
-.aula small { color: #ff9a3c; font-size: 12px; text-transform: uppercase; }
-.aula strong { display: block; margin: 4px 0; font-size: 18px; }
-.aula span { color: #c8d0e8; font-size: 14px; }
-.solucoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px 16px; }
-.solucoes button { padding: 14px; background: #111833; border: 1px solid #1f2a4d; border-radius: 25px; color: #fff; font-weight: bold; font-size: 15px; cursor: pointer; }
-.solucoes button.ativo { border-color: #ff7a1a; background: #1b2347; }
-.exemplo { margin: 0 12px 30px; background: #111833; border: 1px solid #ff7a1a; border-radius: 14px; padding: 18px; display: none; }
-.exemplo.aberto { display: block; }
-.exemplo .imagem { height: 140px; border-radius: 10px; background: linear-gradient(135deg, #1b2a5a, #ff7a1a); display: flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 14px; }
-.exemplo h3 { font-size: 20px; color: #ff9a3c; margin-bottom: 8px; }
-.exemplo p { color: #c8d0e8; font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
-.exemplo .dica { background: #0a0f1e; border-left: 3px solid #ff7a1a; padding: 10px 12px; border-radius: 6px; font-size: 14px; }
-footer { text-align: center; padding: 20px; background: #0d1326; color: #9aa5c8; font-size: 13px; }
-</style>
+<meta name="description" content="Robotic Nexus: aulas de Arduino e robótica em português simples, para celular e computador.">
+<title>Início | Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-
 <header>
-  <div class="menu">&#9776;</div>
-  <div class="logo">Robotic <span>Nexus</span></div>
-  <div class="icones"><div>&#128100;</div><div>&#128269;</div></div>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
 </header>
 
 <section class="hero">
-  <h1>Revolucionando o futuro com robótica avançada</h1>
-  <p>Descubra soluções de automação e as inovações robóticas para impulsionar o seu aprendizado.</p>
-  <a href="#aulas" class="botao">Ver aulas</a>
+  <div class="envoltorio">
+    <h1>Revolucionando o futuro com robótica avançada</h1>
+    <p>Descubra soluções de automação e as inovações robóticas para impulsionar o seu aprendizado. Aulas de Arduino em português simples, do LED até o carrinho de robótica.</p>
+    <a href="#aulas" class="botao">Ver aulas</a>
+    <div class="progresso-caixa">
+      <strong>Seu progresso</strong>
+      <div class="barra"><div id="barra-progresso"></div></div>
+      <span id="texto-progresso">Você concluiu 0 de 7 aulas (0%).</span>
+    </div>
+  </div>
 </section>
 
-<h2 id="aulas">Aulas de Arduino</h2>
-<div class="aulas">
-  <a href="aula1.html" class="aula">
-    <small>Aula 1</small>
-    <strong>Acendendo um LED</strong>
-    <span>Aprenda o básico do Arduino fazendo um LED piscar.</span>
-  </a>
-  <a href="aula2.html" class="aula">
-    <small>Aula 2</small>
-    <strong>Botão e LED</strong>
-    <span>Faça o LED acender apertando um botão.</span>
-  </a>
+<div class="envoltorio">
+  <h2 id="aulas">Aulas de Arduino</h2>
+  <input class="busca" type="search" placeholder="Buscar aula: LED, botão, servo, carrinho..." oninput="filtrarAulas(this)" aria-label="Buscar aula">
+  <div class="aulas">
+    <a href="aula1.html" class="aula" data-aula="1">
+      <small>Aula 1</small>
+      <strong>Acendendo um LED</strong>
+      <span>Aprenda o básico do Arduino fazendo um LED piscar.</span>
+      <span class="feita">&#10003; Aula concluída</span>
+    </a>
+    <a href="aula2.html" class="aula" data-aula="2">
+      <small>Aula 2</small>
+      <strong>Botão e LED</strong>
+      <span>Faça o LED acender apertando um botão.</span>
+      <span class="feita">&#10003; Aula concluída</span>
+    </a>
+    <a href="aula3.html" class="aula" data-aula="3">
+      <small>Aula 3</small>
+      <strong>Sensor de luz acendendo o LED</strong>
+      <span>O LED acende sozinho quando escurece, igual a um poste de rua.</span>
+      <span class="feita">&#10003; Aula concluída</span>
+    </a>
+    <a href="aula4.html" class="aula" data-aula="4">
+      <small>Aula 4</small>
+      <strong>Buzzer tocando notas</strong>
+      <span>Faça o Arduino tocar sons e uma musiquinha simples.</span>
+      <span class="feita">&#10003; Aula concluída</span>
+    </a>
+    <a href="aula5.html" class="aula" data-aula="5">
+      <small>Aula 5</small>
+      <strong>Servo motor girando</strong>
+      <span>Controle um motorzinho que gira para o ângulo que você mandar.</span>
+      <span class="feita">&#10003; Aula concluída</span>
+    </a>
+    <a href="aula6.html" class="aula" data-aula="6">
+      <small>Aula 6</small>
+      <strong>Sensor ultrassônico medindo distância</strong>
+      <span>Meça a distância até um objeto, igual ao sensor de ré de carro.</span>
+      <span class="feita">&#10003; Aula concluída</span>
+    </a>
+    <a href="aula7.html" class="aula" data-aula="7">
+      <small>Aula 7</small>
+      <strong>Carrinho de robótica básico</strong>
+      <span>Junte tudo: dois motores, sensor de distância e desvio de obstáculos.</span>
+      <span class="feita">&#10003; Aula concluída</span>
+    </a>
+  </div>
+
+  <h2 id="inovacoes">Últimas inovações</h2>
+  <div class="cartoes">
+    <div class="cartao"><div class="foto">&#129470;</div><small>Robôs Colaborativos</small><strong>Cobots para Eficiência Humana</strong><p>Robôs que trabalham lado a lado com pessoas, ajudando nas tarefas repetidas e pesadas.</p></div>
+    <div class="cartao"><div class="foto">&#128065;</div><small>IA e Visão Computacional</small><strong>Navegação com IA</strong><p>Câmeras e inteligência artificial para o robô enxergar o caminho e desviar de obstáculos.</p></div>
+    <div class="cartao"><div class="foto">&#128641;</div><small>Drones Autônomos</small><strong>Monitoramento Aéreo</strong><p>Drones que voam sozinhos para vigiar plantações, obras e grandes áreas.</p></div>
+  </div>
+
+  <h2 id="solucoes">Soluções de automação</h2>
+  <div class="solucoes">
+    <button onclick="mostrar('manufatura', this)">Manufatura</button>
+    <button onclick="mostrar('logistica', this)">Logística Inteligente</button>
+    <button onclick="mostrar('saude', this)">Saúde</button>
+    <button onclick="mostrar('todas', this)">Ver Todas</button>
+  </div>
+
+  <div class="exemplo" id="manufatura">
+    <div class="imagem">&#129470;</div>
+    <h3>Manufatura</h3>
+    <p>Exemplo: um braço robótico numa fábrica de celulares pega cada peça e encaixa no lugar certo, milhares de vezes por dia, sem se cansar e sempre com a mesma precisão.</p>
+    <p class="dica">Ligado ao Arduino: um sensor pode contar quantas peças passaram pela esteira, usando a mesma lógica do botão da aula 2.</p>
+  </div>
+
+  <div class="exemplo" id="logistica">
+    <div class="imagem">&#128666;</div>
+    <h3>Logística Inteligente</h3>
+    <p>Exemplo: num depósito, pequenos robôs seguem linhas no chão, pegam as caixas e levam até o caminhão certo. Eles desviam sozinhos de obstáculos.</p>
+    <p class="dica">Ligado ao Arduino: o seu carrinho de robótica usa a mesma ideia, com sensores para seguir linha e desviar de obstáculos. Veja a aula 7.</p>
+  </div>
+
+  <div class="exemplo" id="saude">
+    <div class="imagem">&#127973;</div>
+    <h3>Saúde</h3>
+    <p>Exemplo: em hospitais, robôs ajudam a levar medicamentos e materiais entre os andares, e braços robóticos auxiliam médicos em cirurgias delicadas, com movimentos bem precisos.</p>
+    <p class="dica">Ligado ao Arduino: um sensor de luz ligado a um LED pode acender sozinho no escuro, como na aula 3.</p>
+  </div>
+
+  <div class="exemplo" id="todas">
+    <div class="imagem">&#129302;</div>
+    <h3>Todas as soluções</h3>
+    <p>A automação está em todo lugar: fábricas que montam produtos, depósitos que organizam entregas, hospitais que cuidam de pacientes, fazendas com drones e até casas com luzes que acendem sozinhas.</p>
+    <p class="dica">Toque em cada botão acima para ver um exemplo de cada área.</p>
+  </div>
 </div>
 
-<h2 id="inovacoes">Últimas inovações</h2>
-<div class="cartoes">
-  <div class="cartao"><div class="foto"></div><small>Robôs Colaborativos</small><strong>Cobots p/ Eficiência Humana</strong></div>
-  <div class="cartao"><div class="foto"></div><small>IA e Visão Computacional</small><strong>Navegação IA</strong></div>
-  <div class="cartao"><div class="foto"></div><small>Drones Autônomos</small><strong>Monitoramento Aéreo</strong></div>
-</div>
-
-<h2>Soluções de automação</h2>
-<div class="solucoes">
-  <button onclick="mostrar('manufatura', this)">Manufatura</button>
-  <button onclick="mostrar('logistica', this)">Logística Inteligente</button>
-  <button onclick="mostrar('saude', this)">Saúde</button>
-  <button onclick="mostrar('todas', this)">Ver Todas</button>
-</div>
-
-<div class="exemplo" id="manufatura">
-  <div class="imagem">&#129470;</div>
-  <h3>Manufatura</h3>
-  <p>Exemplo: um braço robótico numa fábrica de celulares pega cada peça e encaixa no lugar certo, milhares de vezes por dia, sem se cansar e sempre com a mesma precisão.</p>
-  <p class="dica">Ligado ao Arduino: um sensor pode contar quantas peças passaram pela esteira, usando a mesma lógica do botão da aula 2.</p>
-</div>
-
-<div class="exemplo" id="logistica">
-  <div class="imagem">&#128666;</div>
-  <h3>Logística Inteligente</h3>
-  <p>Exemplo: num depósito, pequenos robôs seguem linhas no chão, pegam as caixas e levam até o caminhão certo. Eles desviam sozinhos de obstáculos.</p>
-  <p class="dica">Ligado ao Arduino: o seu carrinho de robótica usa a mesma ideia, com sensores para seguir linha e desviar de obstáculos.</p>
-</div>
-
-<div class="exemplo" id="saude">
-  <div class="imagem">&#127973;</div>
-  <h3>Saúde</h3>
-  <p>Exemplo: em hospitais, robôs ajudam a levar medicamentos e materiais entre os andares, e braços robóticos auxiliam médicos em cirurgias delicadas, com movimentos bem precisos.</p>
-  <p class="dica">Ligado ao Arduino: um sensor de temperatura ligado a um LED pode avisar quando algo esquenta demais, parecido com o que fazemos na aula 1.</p>
-</div>
-
-<div class="exemplo" id="todas">
-  <div class="imagem">&#129302;</div>
-  <h3>Todas as soluções</h3>
-  <p>A automação está em todo lugar: fábricas que montam produtos, depósitos que organizam entregas, hospitais que cuidam de pacientes, fazendas com drones e até casas com luzes que acendem sozinhas.</p>
-  <p class="dica">Toque em cada botão acima para ver um exemplo de cada área.</p>
-</div>
-
-<footer>&copy; 2026 Robotic Nexus</footer>
-
-<script>
-function mostrar(id, botao) {
-  var exemplos = document.querySelectorAll('.exemplo');
-  var botoes = document.querySelectorAll('.solucoes button');
-  exemplos.forEach(function(e) { e.classList.remove('aberto'); });
-  botoes.forEach(function(b) { b.classList.remove('ativo'); });
-  document.getElementById(id).classList.add('aberto');
-  botao.classList.add('ativo');
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-}
-</script>
-
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<script src="script.js"></script>
+<script>atualizarProgresso(7);</script>
 </body>
 </html>

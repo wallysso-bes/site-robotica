@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robotic Nexus: aulas de Arduino e robótica em português simples, para celular e computador.">
+<title>Aula 5 - Servo motor girando | Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main>
+  <h1>Aula 5: Servo motor girando</h1>
+  <div class="resumo"><strong>Objetivo:</strong> Fazer um servo motor girar de um lado para o outro. Servo é o motor usado em braço robótico, porta automática e carrinho que vira as rodas.</div>
+
+  <h2>Materiais</h2>
+  <div class="caixa">
+    <ul>
+      <li>1 placa Arduino Uno</li>
+      <li>1 servo motor pequeno (modelo SG90 ou parecido)</li>
+      <li>3 fios (jumpers)</li>
+      <li>Cabo USB</li>
+    </ul>
+  </div>
+
+  <h2>Montagem, fio por fio</h2>
+  <ol>
+    <li>O servo tem 3 fios: vermelho, marrom ou preto, e laranja ou amarelo.</li>
+    <li>Ligue o fio vermelho no pino 5V do Arduino. É a energia do motor.</li>
+    <li>Ligue o fio marrom ou preto no GND. É o retorno da energia.</li>
+    <li>Ligue o fio laranja ou amarelo no pino 9. É por ele que o Arduino manda a ordem de girar.</li>
+  </ol>
+  <div class="aviso"><strong>Cuidado:</strong> Servo pequeno pode usar o 5V do Arduino. Servo grande puxa muita energia e precisa de fonte separada, senão a placa pode desligar ou estragar.</div>
+
+  <h2>Código completo</h2>
+  <p>Toque em "Copiar código", cole no programa do Arduino e envie para a placa:</p>
+  <div class="codigo-caixa">
+    <button class="copiar" onclick="copiarCodigo(this)">Copiar código</button>
+    <pre>#include &lt;Servo.h&gt;
+
+Servo meuServo;
+
+void setup() {
+  meuServo.attach(9);
+}
+
+void loop() {
+  meuServo.write(0);
+  delay(1000);
+  meuServo.write(90);
+  delay(1000);
+  meuServo.write(180);
+  delay(1000);
+  meuServo.write(90);
+  delay(1000);
+}</pre>
+  </div>
+
+  <h2>Explicação de cada parte</h2>
+  <p><strong>#include &lt;Servo.h&gt;</strong> traz a biblioteca do servo. Biblioteca é um conjunto de comandos prontos que outra pessoa já fez para facilitar.</p>
+  <p><strong>Servo meuServo;</strong> cria o servo no código e dá o nome meuServo para ele.</p>
+  <p><strong>meuServo.attach(9)</strong> avisa que o servo está ligado no pino 9.</p>
+  <p><strong>meuServo.write(90)</strong> manda o servo girar até 90 graus, bem no meio. 0 é um lado e 180 é o outro lado.</p>
+  <p><strong>delay(1000)</strong> dá 1 segundo para o motor chegar na posição antes da próxima ordem.</p>
+
+  <button class="botao marcar" id="botao-feita" onclick="marcarFeita(5, this)">Marcar aula como concluída</button>
+
+  <div class="navegacao">
+    <a href="aula4.html" class="botao sec">&larr; Aula anterior</a>
+    <a href="index.html#aulas" class="botao sec">Todas as aulas</a>
+    <a href="aula6.html" class="botao">Próxima aula &rarr;</a>
+  </div>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<script src="script.js"></script>
+<script>atualizarBotaoFeita(5, document.getElementById('botao-feita'));</script>
+</body>
+</html>

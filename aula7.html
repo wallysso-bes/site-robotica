@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Robotic Nexus: aulas de Arduino e robótica em português simples, para celular e computador.">
+<title>Aula 7 - Carrinho de robótica básico | Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main>
+  <h1>Aula 7: Carrinho de robótica básico</h1>
+  <div class="resumo"><strong>Objetivo:</strong> Montar a base do carrinho de robótica: ele anda para frente e, quando encontra um obstáculo perto, para, dá ré e vira para o outro lado.</div>
+
+  <h2>Materiais</h2>
+  <div class="caixa">
+    <ul>
+      <li>1 placa Arduino Uno</li>
+      <li>1 chassi de carrinho com 2 motores e rodas</li>
+      <li>1 ponte H (placa L298N ou L9110, que controla os motores)</li>
+      <li>1 sensor ultrassônico HC-SR04</li>
+      <li>Baterias ou pilhas para os motores</li>
+      <li>Fios e cabo USB para enviar o código</li>
+    </ul>
+  </div>
+
+  <h2>Montagem, fio por fio</h2>
+  <ol>
+    <li>Fixe os dois motores no chassi e encaixe as rodas.</li>
+    <li>Ligue os fios de cada motor nas saídas da ponte H. A ponte H é a placa que aguenta a força dos motores, porque o Arduino sozinho não aguenta.</li>
+    <li>Ligue as entradas da ponte H nos pinos 5, 6, 9 e 10 do Arduino, como está no código.</li>
+    <li>Ligue o sensor ultrassônico: VCC no 5V, GND no GND, Trig no pino 12 e Echo no pino 11.</li>
+    <li>Ligue a bateria na ponte H e o GND da bateria junto com o GND do Arduino. Sem esse GND junto, nada funciona direito.</li>
+  </ol>
+  <div class="aviso"><strong>Cuidado:</strong> Nunca ligue motor direto nos pinos do Arduino: ele puxa energia demais e pode queimar a placa. Motor sempre pela ponte H, com bateria própria.</div>
+
+  <h2>Código completo</h2>
+  <p>Toque em "Copiar código", cole no programa do Arduino e envie para a placa:</p>
+  <div class="codigo-caixa">
+    <button class="copiar" onclick="copiarCodigo(this)">Copiar código</button>
+    <pre>int motorA1 = 5;
+int motorA2 = 6;
+int motorB1 = 9;
+int motorB2 = 10;
+int trig = 12;
+int echo = 11;
+
+void setup() {
+  pinMode(motorA1, OUTPUT);
+  pinMode(motorA2, OUTPUT);
+  pinMode(motorB1, OUTPUT);
+  pinMode(motorB2, OUTPUT);
+  pinMode(trig, OUTPUT);
+  pinMode(echo, INPUT);
+}
+
+long medirDistancia() {
+  digitalWrite(trig, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+  long tempo = pulseIn(echo, HIGH);
+  return tempo * 0.034 / 2;
+}
+
+void andarFrente() {
+  digitalWrite(motorA1, HIGH);
+  digitalWrite(motorA2, LOW);
+  digitalWrite(motorB1, HIGH);
+  digitalWrite(motorB2, LOW);
+}
+
+void parar() {
+  digitalWrite(motorA1, LOW);
+  digitalWrite(motorA2, LOW);
+  digitalWrite(motorB1, LOW);
+  digitalWrite(motorB2, LOW);
+}
+
+void darReEVirar() {
+  digitalWrite(motorA1, LOW);
+  digitalWrite(motorA2, HIGH);
+  digitalWrite(motorB1, LOW);
+  digitalWrite(motorB2, HIGH);
+  delay(500);
+  digitalWrite(motorA1, HIGH);
+  digitalWrite(motorA2, LOW);
+  digitalWrite(motorB1, LOW);
+  digitalWrite(motorB2, HIGH);
+  delay(500);
+  parar();
+}
+
+void loop() {
+  long distancia = medirDistancia();
+  if (distancia &gt; 0 &amp;&amp; distancia &lt; 20) {
+    parar();
+    delay(300);
+    darReEVirar();
+  } else {
+    andarFrente();
+  }
+  delay(100);
+}</pre>
+  </div>
+
+  <h2>Explicação de cada parte</h2>
+  <p><strong>motorA1, motorA2, motorB1 e motorB2</strong> são os pinos que mandam nos dois motores pela ponte H. Um lado ligado e o outro desligado faz a roda girar para um sentido; trocando, gira para o outro.</p>
+  <p><strong>medirDistancia()</strong> é a mesma medição da aula 6, guardada numa função. Função é um bloco de código com nome, que você chama quando precisa.</p>
+  <p><strong>andarFrente(), parar() e darReEVirar()</strong> cada função faz um movimento do carrinho. Assim o loop fica curto e fácil de entender.</p>
+  <p><strong>if (distancia &lt; 20)</strong> se o obstáculo estiver a menos de 20 centímetros, o carrinho para, dá ré e vira. Senão, segue em frente.</p>
+
+  <button class="botao marcar" id="botao-feita" onclick="marcarFeita(7, this)">Marcar aula como concluída</button>
+
+  <div class="navegacao">
+    <a href="aula6.html" class="botao sec">&larr; Aula anterior</a>
+    <a href="index.html#aulas" class="botao sec">Todas as aulas</a>
+    <a href="index.html" class="botao">Voltar ao início</a>
+  </div>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<script src="script.js"></script>
+<script>atualizarBotaoFeita(7, document.getElementById('botao-feita'));</script>
+</body>
+</html>
