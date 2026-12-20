@@ -24,6 +24,15 @@ th{color:#fff;text-transform:uppercase;font-size:13px}
 tr:last-child td{border-bottom:0}
 .estado{color:#7fe0a0;font-weight:bold;white-space:nowrap}
 @media(min-width:700px){.dono-grade{grid-template-columns:1fr 1fr}}
+.dono-restrito{background:#3a1420;border:2px solid #ff7a59;border-radius:14px;padding:16px;margin:16px 0}
+.dono-restrito p{margin:0;font-size:17px}
+#dono-conteudo{display:none}
+#dono-bloqueio{background:var(--cartao);border:1px solid var(--laranja);border-radius:14px;padding:20px;margin:16px 0}
+#dono-bloqueio label{display:block;margin:12px 0 6px;font-weight:bold}
+#dono-bloqueio input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid var(--borda);background:#0d1230;color:#fff;font-size:16px}
+#dono-bloqueio .botao{margin-top:16px;width:100%}
+#dono-mensagem{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#1b2347}
+#dono-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -42,10 +51,33 @@ tr:last-child td{border-bottom:0}
 <div class="envoltorio">
 <main>
   <h1>Área do dono — Robotic Nexus</h1>
-  <p>Tudo do dono do site num link só, senhor: o site, os logins dos alunos, o progresso e os painéis de controle.</p>
+  <div class="dono-restrito">
+    <p><strong>Área restrita: só o dono do site, Wallysson Sales, e o Jarvis podem entrar aqui.</strong></p>
+  </div>
+
+  <div id="dono-bloqueio">
+    <h2>Entrada do dono</h2>
+    <p id="dono-bloqueio-texto">Esta é a área do dono do site. Para ver os atalhos, o resumo e a planilha de controle, entre com a conta do dono. Aluno não entra aqui: a conta de aluno serve só para as aulas e o próprio progresso.</p>
+    <form id="form-dono">
+      <label for="dono-email">E-mail do dono</label>
+      <input id="dono-email" type="email" autocomplete="email" placeholder="E-mail do dono" required>
+      <label for="dono-senha">Senha</label>
+      <input id="dono-senha" type="password" autocomplete="current-password" placeholder="A sua senha" required>
+      <button class="botao" type="submit">Entrar na área do dono</button>
+    </form>
+    <p>Se ainda não criou a conta do site com o e-mail do dono, crie primeiro na <a href="login.html">tela de login</a> usando esse e-mail e uma senha só sua. Nunca mande a senha pelo chat.</p>
+    <div id="dono-mensagem" role="status"></div>
+    <p><button class="botao sec" id="dono-sair-bloqueio" type="button" style="display:none">Sair desta conta</button></p>
+  </div>
+
+  <div id="dono-conteudo">
+  <div id="dono-topo">
+    <p>Tudo do dono do site num link só, senhor: o site, os logins dos alunos, o progresso e os painéis de controle.</p>
+    <button class="botao sec" id="dono-sair" type="button">Sair</button>
+  </div>
 
   <div class="dono-aviso">
-    <p><strong>Como funciona:</strong> esta página é só de atalhos. Os dados dos alunos só abrem com o login Google do dono, nas telas oficiais do Firebase. A senha de aluno ninguém vê, nem o dono: ela fica protegida pelo Firebase. Guarde este endereço só para você.</p>
+    <p><strong>Como funciona:</strong> esta página é só de atalhos. Os dados dos alunos só abrem com o login Google do dono, nas telas oficiais do Firebase. A senha de aluno ninguém vê, nem o dono: ela fica protegida pelo Firebase. Os painéis do Firebase e do GitHub já só abrem com as contas do dono, mesmo que alguém ache este endereço. E o Jarvis só entra aqui quando o Wallysson pede. Guarde este endereço só para você.</p>
   </div>
 
   <h2>Atalhos do dono</h2>
@@ -113,10 +145,12 @@ tr:last-child td{border-bottom:0}
         <tr><td>Cada aluno só acessa o próprio progresso</td><td class="estado">Ativado</td></tr>
         <tr><td>Página de segurança para o aluno</td><td class="estado">Concluído</td></tr>
         <tr><td>Cópia de segurança do site inteiro</td><td class="estado">Concluído</td></tr>
+        <tr><td>Área do dono restrita, só dono e Jarvis</td><td class="estado">Ativado</td></tr>
       </tbody>
     </table>
   </div>
   <p>Esta planilha é só o resumo do estado do site. Nome, e-mail e progresso de aluno ficam só nos painéis oficiais do Firebase, nos atalhos acima, e só abrem com o login Google do dono.</p>
+  </div>
 </main>
 </div>
 
@@ -127,5 +161,57 @@ tr:last-child td{border-bottom:0}
 <script src="config.js"></script>
 <script src="script.js"></script>
 <script src="conta.js"></script>
+
+<script>
+(function () {
+  var EMAIL_DONO = "saleswallysson52@gmail.com";
+  function mostrarMensagem(texto) {
+    var caixa = document.getElementById("dono-mensagem");
+    caixa.textContent = texto;
+    caixa.style.display = "block";
+  }
+  function aplicarTrava(usuario) {
+    var conteudo = document.getElementById("dono-conteudo");
+    var bloqueio = document.getElementById("dono-bloqueio");
+    var sairBloqueio = document.getElementById("dono-sair-bloqueio");
+    var ehDono = !!(usuario && (usuario.email || "").toLowerCase() === EMAIL_DONO);
+    conteudo.style.display = ehDono ? "block" : "none";
+    bloqueio.style.display = ehDono ? "none" : "block";
+    sairBloqueio.style.display = (usuario && !ehDono) ? "inline-block" : "none";
+    if (usuario && !ehDono) {
+      mostrarMensagem("Você entrou com uma conta que não é a do dono, então a área do dono continua fechada. Saia desta conta e entre com o e-mail do dono.");
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    aplicarTrava(null);
+    if (typeof loginConfigurado !== "function" || !loginConfigurado()) {
+      mostrarMensagem("O sistema de contas não carregou agora. Confira a internet e abra a página de novo.");
+      return;
+    }
+    if (!firebase.apps.length) { firebase.initializeApp(window.ROBOTIC_NEXUS_FIREBASE); }
+    firebase.auth().onAuthStateChanged(aplicarTrava);
+    document.getElementById("form-dono").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("dono-email").value.trim().toLowerCase();
+      var senha = document.getElementById("dono-senha").value;
+      if (email !== EMAIL_DONO) {
+        mostrarMensagem("Este e-mail não é o do dono do site. A área do dono continua fechada.");
+        return;
+      }
+      mostrarMensagem("Entrando...");
+      firebase.auth().signInWithEmailAndPassword(email, senha)
+        .then(function () { mostrarMensagem("Pronto, senhor. Bem-vindo à área do dono."); })
+        .catch(function (erro) {
+          mostrarMensagem(typeof mensagemErro === "function" ? mensagemErro(erro) : "E-mail ou senha errados. Confira e tente de novo.");
+        });
+    });
+    function sair() {
+      firebase.auth().signOut().then(function () { aplicarTrava(null); });
+    }
+    document.getElementById("dono-sair").addEventListener("click", sair);
+    document.getElementById("dono-sair-bloqueio").addEventListener("click", sair);
+  });
+})();
+</script>
 </body>
 </html>
