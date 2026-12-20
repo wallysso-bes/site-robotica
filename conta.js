@@ -20,7 +20,29 @@ function primeiroNome(usuario) {
   return nome.split(" ")[0] || "aluno";
 }
 
+// Botão "Área do dono" no menu: só aparece para o dono logado.
+// Aluno logado ou visitante não vê o botão, e a página dono.html
+// continua trancada mesmo digitando o endereço direto.
+var EMAIL_DONO = "saleswallysson52@gmail.com";
+
+function atualizarBotaoDono() {
+  var menu = document.getElementById("menu");
+  if (!menu) { return; }
+  var antigo = document.getElementById("link-dono");
+  if (antigo) { antigo.remove(); }
+  var ehDono = !!(usuarioAtual && usuarioAtual.email &&
+                  usuarioAtual.email.toLowerCase() === EMAIL_DONO);
+  if (ehDono) {
+    var botao = document.createElement("a");
+    botao.id = "link-dono";
+    botao.href = "dono.html";
+    botao.textContent = "Área do dono";
+    menu.appendChild(botao);
+  }
+}
+
 function atualizarTopo() {
+  atualizarBotaoDono();
   var link = document.getElementById("link-conta");
   if (!link) { return; }
   var antigo = document.getElementById("botao-sair");
