@@ -24,6 +24,7 @@ function marcarFeita(numero,botao){
  else{feitas=feitas.filter(function(n){return n!==numero;});}
  localStorage.setItem('aulasFeitas',JSON.stringify(feitas));
  atualizarBotaoFeita(numero,botao);
+ if(window.sincronizarProgresso){window.sincronizarProgresso();}
 }
 function atualizarBotaoFeita(numero,botao){
  var feita=aulasFeitas().indexOf(numero)!==-1;

@@ -16,6 +16,7 @@
     <a href="index.html#aulas">Aulas</a>
     <a href="index.html#inovacoes">Inovações</a>
     <a href="index.html#solucoes">Soluções</a>
+    <a href="login.html" id="link-conta">Entrar</a>
   </nav>
 </header>
 
@@ -28,6 +29,7 @@
       <strong>Seu progresso</strong>
       <div class="barra"><div id="barra-progresso"></div></div>
       <span id="texto-progresso">Você concluiu 0 de 7 aulas (0%).</span>
+      <span id="saudacao-progresso">Entre na sua conta para guardar o progresso em qualquer aparelho.</span>
     </div>
   </div>
 </section>
@@ -125,7 +127,12 @@
 </div>
 
 <footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
 <script src="script.js"></script>
+<script src="conta.js"></script>
 <script>atualizarProgresso(7);</script>
 </body>
 </html>
