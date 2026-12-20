@@ -1,3 +1,16 @@
+# Login do Robotic Nexus: ATIVADO ✅
+
+Ativado em 20/12/2026. Projeto "Robotic Nexus" no Firebase (plano gratuito
+Spark), Authentication e-mail/senha ligado, domínio wallysso-bes.github.io
+autorizado, Firestore criado e configuração pública já colocada no
+`config.js`. A tela de login já cria contas de verdade: abrir o link
+principal leva ao login, e depois de entrar o aluno cai nas aulas, com o
+progresso guardado na conta (documento `usuarios/{uid}` no Firestore).
+
+O passo a passo abaixo fica guardado só como registro de como foi feito.
+
+---
+
 # Como ativar o login de verdade do Robotic Nexus
 
 O site já está pronto: tela de criar conta e entrar (nome, e-mail e senha),
