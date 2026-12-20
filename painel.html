@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Painel do dono do Robotic Nexus: Área do dono e Painel da Equipe num link só.">
+<title>Painel do dono — Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.dono-aviso{background:#1b2347;border:1px solid var(--laranja);border-radius:14px;padding:16px;margin:16px 0}
+.dono-aviso p{margin:0}
+.dono-grade{display:grid;grid-template-columns:1fr;gap:6px;margin:16px 0 8px;background:#0d1326;border:1px solid var(--borda);border-radius:14px;padding:10px}
+.dono-cartao{display:block;padding:12px 14px;text-decoration:none;border-radius:10px;font-weight:bold;color:#fff}
+.dono-cartao:hover,.dono-cartao:focus{background:var(--cartao);color:var(--laranja2)}
+.dono-cartao:active{transform:scale(.99)}
+.tabela-caixa{overflow-x:auto;background:var(--cartao);border:1px solid var(--borda);border-radius:14px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:340px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borda);color:var(--suave)}
+th{color:#fff;text-transform:uppercase;font-size:13px}
+tr:last-child td{border-bottom:0}
+.estado{color:#7fe0a0;font-weight:bold;white-space:nowrap}
+@media(min-width:700px){.dono-grade{grid-template-columns:1fr 1fr}}
+.dono-restrito{background:#3a1420;border:2px solid #ff7a59;border-radius:14px;padding:16px;margin:16px 0}
+.dono-restrito p{margin:0;font-size:17px}
+#dono-conteudo{display:none}
+#dono-bloqueio{background:var(--cartao);border:1px solid var(--laranja);border-radius:14px;padding:20px;margin:16px 0}
+#dono-bloqueio label{display:block;margin:12px 0 6px;font-weight:bold}
+#dono-bloqueio input{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;border:1px solid var(--borda);background:#0d1230;color:#fff;font-size:16px}
+#dono-bloqueio .botao{margin-top:16px;width:100%}
+#dono-mensagem{display:none;margin-top:14px;padding:12px;border-radius:10px;background:#1b2347}
+#dono-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <span class="conta-topo"><a href="login.html" id="link-conta" class="botao-entrar">Entrar</a></span>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main>
+  <h1>Painel do dono — Robotic Nexus</h1>
+  <div class="dono-restrito">
+    <p><strong>Área restrita: só o dono do site, Wallysson Sales, e o Jarvis podem entrar aqui.</strong></p>
+  </div>
+
+  <div id="dono-bloqueio">
+    <h2>Entrada do dono</h2>
+    <p>Este é o link novo que junta a Área do dono e o Painel da Equipe. Para ver os botões, entre com a conta do dono. Aluno não entra aqui.</p>
+    <form id="form-dono">
+      <label for="dono-email">E-mail do dono</label>
+      <input id="dono-email" type="email" autocomplete="email" placeholder="E-mail do dono" required>
+      <label for="dono-senha">Senha</label>
+      <input id="dono-senha" type="password" autocomplete="current-password" placeholder="A sua senha" required>
+      <button class="botao" type="submit">Entrar</button>
+    </form>
+    <p>Se ainda não criou a conta do site com o e-mail do dono, crie primeiro na <a href="login.html">tela de login</a> usando esse e-mail e uma senha só sua. Nunca mande a senha pelo chat.</p>
+    <div id="dono-mensagem" role="status"></div>
+    <p><button class="botao sec" id="dono-sair-bloqueio" type="button" style="display:none">Sair desta conta</button></p>
+  </div>
+
+  <div id="dono-conteudo">
+  <div id="dono-topo">
+    <p>Área do dono e Painel da Equipe juntos, senhor, neste link só.</p>
+    <button class="botao sec" id="dono-sair" type="button">Sair</button>
+  </div>
+
+  <div class="dono-grade">
+    <a class="dono-cartao" href="dono.html">Área do dono</a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/actions" target="_blank" rel="noopener noreferrer">Painel da Equipe</a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/issues" target="_blank" rel="noopener noreferrer">Avisos e problemas</a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/authentication/users" target="_blank" rel="noopener noreferrer">Logins dos alunos</a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/firestore/databases/-default-/data" target="_blank" rel="noopener noreferrer">Progresso dos alunos</a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica" target="_blank" rel="noopener noreferrer">Arquivos no GitHub</a>
+    <a class="dono-cartao" href="index.html">Início</a>
+  </div>
+  </div>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Painel do dono. <a href="seguranca.html">Segurança da sua conta</a></footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="conta.js"></script>
+
+<script>
+(function () {
+  var EMAIL_DONO = "saleswallysson52@gmail.com";
+  function mostrarMensagem(texto) {
+    var caixa = document.getElementById("dono-mensagem");
+    caixa.textContent = texto;
+    caixa.style.display = "block";
+  }
+  function aplicarTrava(usuario) {
+    var conteudo = document.getElementById("dono-conteudo");
+    var bloqueio = document.getElementById("dono-bloqueio");
+    var sairBloqueio = document.getElementById("dono-sair-bloqueio");
+    var ehDono = !!(usuario && (usuario.email || "").toLowerCase() === EMAIL_DONO);
+    conteudo.style.display = ehDono ? "block" : "none";
+    bloqueio.style.display = ehDono ? "none" : "block";
+    sairBloqueio.style.display = (usuario && !ehDono) ? "inline-block" : "none";
+    if (usuario && !ehDono) {
+      mostrarMensagem("Você entrou com uma conta que não é a do dono, então a área do dono continua fechada. Saia desta conta e entre com o e-mail do dono.");
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    aplicarTrava(null);
+    if (typeof loginConfigurado !== "function" || !loginConfigurado()) {
+      mostrarMensagem("O sistema de contas não carregou agora. Confira a internet e abra a página de novo.");
+      return;
+    }
+    if (!firebase.apps.length) { firebase.initializeApp(window.ROBOTIC_NEXUS_FIREBASE); }
+    firebase.auth().onAuthStateChanged(aplicarTrava);
+    document.getElementById("form-dono").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("dono-email").value.trim().toLowerCase();
+      var senha = document.getElementById("dono-senha").value;
+      if (email !== EMAIL_DONO) {
+        mostrarMensagem("Este e-mail não é o do dono do site. A área do dono continua fechada.");
+        return;
+      }
+      mostrarMensagem("Entrando...");
+      firebase.auth().signInWithEmailAndPassword(email, senha)
+        .then(function () { mostrarMensagem("Pronto, senhor. Bem-vindo à área do dono."); })
+        .catch(function (erro) {
+          mostrarMensagem(typeof mensagemErro === "function" ? mensagemErro(erro) : "E-mail ou senha errados. Confira e tente de novo.");
+        });
+    });
+    function sair() {
+      firebase.auth().signOut().then(function () { aplicarTrava(null); });
+    }
+    document.getElementById("dono-sair").addEventListener("click", sair);
+    document.getElementById("dono-sair-bloqueio").addEventListener("click", sair);
+  });
+})();
+</script>
+</body>
+</html>

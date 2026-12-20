@@ -1,0 +1,31 @@
+name: Relatar um problema
+description: Algo no site não está funcionando direito
+title: "[Problema] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por avisar. Conte o problema em palavras simples.
+        Nunca escreva senha aqui.
+  - type: textarea
+    id: o-que-aconteceu
+    attributes:
+      label: O que aconteceu?
+      description: O que você viu de errado no site?
+      placeholder: Exemplo - cliquei na aula 3 e a página ficou em branco.
+    validations:
+      required: true
+  - type: textarea
+    id: onde
+    attributes:
+      label: Onde foi?
+      description: Em qual página ou aula? No celular ou no computador?
+      placeholder: Exemplo - aula 3, no celular.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que era para acontecer?
+      placeholder: Exemplo - era para abrir a aula do sensor de luz.

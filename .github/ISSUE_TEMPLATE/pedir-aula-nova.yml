@@ -1,0 +1,29 @@
+name: Pedir uma aula nova
+description: Ideia de aula de Arduino ou robótica para o Robotic Nexus
+title: "[Aula nova] "
+labels: ["aula-nova"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Conte a ideia da aula em palavras simples.
+  - type: input
+    id: tema
+    attributes:
+      label: Qual é o tema da aula?
+      placeholder: Exemplo - acender LED com sensor de movimento.
+    validations:
+      required: true
+  - type: textarea
+    id: para-que
+    attributes:
+      label: Para que serve? O que o aluno vai aprender?
+      placeholder: Exemplo - o aluno aprende a ligar um sensor e acender o LED sozinho.
+    validations:
+      required: true
+  - type: textarea
+    id: materiais
+    attributes:
+      label: Quais materiais a aula usa?
+      description: Se não souber, pode deixar em branco.
+      placeholder: Exemplo - Arduino, LED, sensor de movimento e fios.

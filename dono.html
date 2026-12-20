@@ -11,12 +11,10 @@
 <style>
 .dono-aviso{background:#1b2347;border:1px solid var(--laranja);border-radius:14px;padding:16px;margin:16px 0}
 .dono-aviso p{margin:0}
-.dono-grade{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 8px}
-.dono-cartao{display:block;background:var(--cartao);border:1px solid var(--laranja);border-radius:14px;padding:18px;text-decoration:none}
+.dono-grade{display:grid;grid-template-columns:1fr;gap:6px;margin:16px 0 8px;background:#0d1326;border:1px solid var(--borda);border-radius:14px;padding:10px}
+.dono-cartao{display:block;padding:12px 14px;text-decoration:none;border-radius:10px;font-weight:bold;color:#fff}
+.dono-cartao:hover,.dono-cartao:focus{background:var(--cartao);color:var(--laranja2)}
 .dono-cartao:active{transform:scale(.99)}
-.dono-cartao small{color:var(--laranja2);font-size:12px;text-transform:uppercase;font-weight:bold}
-.dono-cartao strong{display:block;margin:4px 0;font-size:19px}
-.dono-cartao span{color:var(--suave);font-size:15px}
 .tabela-caixa{overflow-x:auto;background:var(--cartao);border:1px solid var(--borda);border-radius:14px;margin:14px 0}
 table{width:100%;border-collapse:collapse;font-size:15px;min-width:340px}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borda);color:var(--suave)}
@@ -82,41 +80,20 @@ tr:last-child td{border-bottom:0}
 
   <h2>Atalhos do dono</h2>
   <div class="dono-grade">
-    <a class="dono-cartao" href="index.html">
-      <small>Site</small>
-      <strong>Abrir o site</strong>
-      <span>Robotic Nexus, com as 7 aulas de Arduino.</span>
-    </a>
-    <a class="dono-cartao" href="login.html">
-      <small>Site</small>
-      <strong>Tela de login</strong>
-      <span>Onde o aluno entra ou cria a conta.</span>
-    </a>
-    <a class="dono-cartao" href="seguranca.html">
-      <small>Site</small>
-      <strong>Página de segurança</strong>
-      <span>Como a conta do aluno é protegida, em palavras simples.</span>
-    </a>
-    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/authentication/users" target="_blank" rel="noopener noreferrer">
-      <small>Alunos</small>
-      <strong>Logins dos alunos</strong>
-      <span>Nome e e-mail de quem criou conta. Sem senha, ninguém vê senha.</span>
-    </a>
-    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/firestore/databases/-default-/data" target="_blank" rel="noopener noreferrer">
-      <small>Alunos</small>
-      <strong>Progresso dos alunos</strong>
-      <span>O banco com as aulas concluídas de cada aluno.</span>
-    </a>
-    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/overview" target="_blank" rel="noopener noreferrer">
-      <small>Controle</small>
-      <strong>Painel do Firebase</strong>
-      <span>O projeto Robotic Nexus no Google, plano gratuito Spark.</span>
-    </a>
-    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica" target="_blank" rel="noopener noreferrer">
-      <small>Controle</small>
-      <strong>Arquivos do site no GitHub</strong>
-      <span>Repositório site-robotica, onde ficam os arquivos do site.</span>
-    </a>
+    <a class="dono-cartao" href="index.html">Abrir o site</a>
+    <a class="dono-cartao" href="login.html">Tela de login</a>
+    <a class="dono-cartao" href="seguranca.html">Página de segurança</a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/authentication/users" target="_blank" rel="noopener noreferrer">Logins dos alunos</a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/firestore/databases/-default-/data" target="_blank" rel="noopener noreferrer">Progresso dos alunos</a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/overview" target="_blank" rel="noopener noreferrer">Painel do Firebase</a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica" target="_blank" rel="noopener noreferrer">Arquivos do site no GitHub</a>
+  </div>
+
+  <h2>Painel da Equipe</h2>
+  <p>O vigia automático do site, tudo neste mesmo link. Ele confere as páginas, as 7 aulas e os links quando chega código novo, abre o site publicado a cada 6 horas para ver se está respondendo, avisa pedidos parados e resume os problemas abertos. Ele só lê e comenta: nunca apaga, nunca fecha nada sozinho e nunca mexe no site.</p>
+  <div class="dono-grade">
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/actions" target="_blank" rel="noopener noreferrer">Painel da Equipe</a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica/issues" target="_blank" rel="noopener noreferrer">Avisos e problemas</a>
   </div>
 
   <h2>Resumo do dono</h2>
@@ -146,6 +123,7 @@ tr:last-child td{border-bottom:0}
         <tr><td>Página de segurança para o aluno</td><td class="estado">Concluído</td></tr>
         <tr><td>Cópia de segurança do site inteiro</td><td class="estado">Concluído</td></tr>
         <tr><td>Área do dono restrita, só dono e Jarvis</td><td class="estado">Ativado</td></tr>
+        <tr><td>Painel da Equipe vigiando o site</td><td class="estado">Ativado</td></tr>
       </tbody>
     </table>
   </div>

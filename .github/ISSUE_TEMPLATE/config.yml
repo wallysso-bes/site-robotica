@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Robotic Nexus, o site
+    url: https://wallysso-bes.github.io/site-robotica/
+    about: Abrir o site e as aulas de Arduino.
+  - name: Painel da Equipe
+    url: https://github.com/wallysso-bes/site-robotica/actions
+    about: Ver as conferências automáticas do site.
