@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Como a conta do aluno do Robotic Nexus é protegida: senha guardada pelo Firebase e progresso só seu.">
+<title>Segurança da sua conta | Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <span class="conta-topo"><a href="login.html" id="link-conta" class="botao-entrar">Entrar</a></span>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main class="login-caixa">
+  <h1>Segurança da sua conta</h1>
+  <p>Aqui está, em palavras simples, como a sua conta de aluno é cuidada no Robotic Nexus.</p>
+
+  <h2>A sua senha</h2>
+  <p>A senha é guardada pelo Firebase, o sistema de contas do Google, de um jeito protegido. Ninguém aqui vê a sua senha: nem o professor, nem outros alunos. Nós nunca pedimos a sua senha por mensagem, e você também não deve compartilhar a senha com ninguém.</p>
+
+  <h2>O seu progresso é só seu</h2>
+  <p>Cada aluno só enxerga o próprio progresso. As aulas que você concluiu ficam guardadas na sua conta, e outro aluno não consegue ver nem mudar as suas marcações.</p>
+
+  <h2>O que guardamos</h2>
+  <p>Guardamos só o necessário para a conta funcionar: o seu nome, o seu e-mail e quais aulas você concluiu. Não pedimos documento, endereço nem dados de pagamento.</p>
+
+  <h2>Cuidados que ajudam</h2>
+  <p>Use uma senha que você não usa em outros lugares, com pelo menos 6 letras ou números. Se esquecer a senha, use o botão "Esqueci a minha senha" na tela de entrar: chega um e-mail para você criar uma senha nova. Em computador de outra pessoa, toque em Sair quando terminar.</p>
+
+  <h2>Com honestidade</h2>
+  <p>Nenhum site do mundo pode prometer segurança perfeita. O que fazemos é usar um sistema de contas conhecido e protegido, guardar o mínimo de dados e manter cada aluno separado dos outros.</p>
+
+  <div class="navegacao">
+    <a class="botao" href="index.html#aulas">Ver as aulas</a>
+    <a class="botao sec" href="login.html">Entrar na minha conta</a>
+  </div>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples. <a href="seguranca.html">Segurança da sua conta</a></footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="conta.js"></script>
+</body>
+</html>

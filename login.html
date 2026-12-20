@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Entre ou crie a sua conta de aluno no Robotic Nexus e guarde o progresso das aulas de Arduino.">
 <title>Entrar | Robotic Nexus</title>
 <link rel="stylesheet" href="estilo.css">
@@ -59,7 +60,7 @@
 
     <form id="form-cadastro" class="formulario-conta" style="display:none">
       <label for="cadastro-nome">Seu nome</label>
-      <input id="cadastro-nome" type="text" autocomplete="name" placeholder="Como você quer ser chamado" required>
+      <input id="cadastro-nome" type="text" autocomplete="name" maxlength="60" placeholder="Como você quer ser chamado" required>
       <label for="cadastro-email">E-mail</label>
       <input id="cadastro-email" type="email" autocomplete="email" placeholder="seuemail@exemplo.com" required>
       <label for="cadastro-senha">Crie uma senha</label>
@@ -71,7 +72,7 @@
 </main>
 </div>
 
-<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples.</footer>
+<footer>&copy; 2026 Robotic Nexus. Aulas de Arduino em português simples. <a href="seguranca.html">Segurança da sua conta</a></footer>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>

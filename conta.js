@@ -82,11 +82,11 @@ window.sincronizarProgresso = sincronizarProgresso;
 function mensagemErro(erro) {
   var codigo = (erro && erro.code) || "";
   var mensagens = {
-    "auth/email-already-in-use": "Este e-mail já tem conta. Toque em Entrar e use a sua senha.",
+    "auth/email-already-in-use": "Não foi possível criar a conta com esses dados. Se você já tiver conta, toque em Entrar.",
     "auth/invalid-email": "Confira o e-mail: parece que falta alguma parte, como o @.",
     "auth/weak-password": "A senha precisa ter pelo menos 6 letras ou números.",
-    "auth/user-not-found": "Não achei conta com este e-mail. Crie a conta primeiro.",
-    "auth/wrong-password": "Senha errada. Confira e tente de novo.",
+    "auth/user-not-found": "E-mail ou senha errados. Confira e tente de novo.",
+    "auth/wrong-password": "E-mail ou senha errados. Confira e tente de novo.",
     "auth/invalid-credential": "E-mail ou senha errados. Confira e tente de novo.",
     "auth/too-many-requests": "Muitas tentativas seguidas. Espere um pouco e tente de novo.",
     "auth/network-request-failed": "Sem internet agora. Conecte e tente de novo."
@@ -167,10 +167,11 @@ function iniciarConta() {
   if (formCadastro) {
     formCadastro.addEventListener("submit", function (e) {
       e.preventDefault();
-      var nome = document.getElementById("cadastro-nome").value.trim();
+      var nome = document.getElementById("cadastro-nome").value.replace(/[<>"']/g, "").trim().slice(0, 60);
       var email = document.getElementById("cadastro-email").value.trim();
       var senha = document.getElementById("cadastro-senha").value;
       if (!nome) { mostrarMensagem("Escreva o seu nome para criar a conta.", "erro"); return; }
+      if (senha.length < 6) { mostrarMensagem("A senha precisa ter pelo menos 6 letras ou números.", "erro"); return; }
       mostrarMensagem("Criando a sua conta...", "");
       firebase.auth().createUserWithEmailAndPassword(email, senha)
         .then(function (cred) { return cred.user.updateProfile({ displayName: nome }); })
