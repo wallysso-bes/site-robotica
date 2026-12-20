@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Área do dono do Robotic Nexus: atalhos para o site, logins e progresso dos alunos.">
+<title>Área do dono — Robotic Nexus</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.dono-aviso{background:#1b2347;border:1px solid var(--laranja);border-radius:14px;padding:16px;margin:16px 0}
+.dono-aviso p{margin:0}
+.dono-grade{display:grid;grid-template-columns:1fr;gap:12px;margin:16px 0 8px}
+.dono-cartao{display:block;background:var(--cartao);border:1px solid var(--laranja);border-radius:14px;padding:18px;text-decoration:none}
+.dono-cartao:active{transform:scale(.99)}
+.dono-cartao small{color:var(--laranja2);font-size:12px;text-transform:uppercase;font-weight:bold}
+.dono-cartao strong{display:block;margin:4px 0;font-size:19px}
+.dono-cartao span{color:var(--suave);font-size:15px}
+.tabela-caixa{overflow-x:auto;background:var(--cartao);border:1px solid var(--borda);border-radius:14px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:340px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--borda);color:var(--suave)}
+th{color:#fff;text-transform:uppercase;font-size:13px}
+tr:last-child td{border-bottom:0}
+.estado{color:#7fe0a0;font-weight:bold;white-space:nowrap}
+@media(min-width:700px){.dono-grade{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">Robotic <span>Nexus</span></a>
+  <span class="conta-topo"><a href="login.html" id="link-conta" class="botao-entrar">Entrar</a></span>
+  <button class="menu-botao" onclick="alternarMenu()" aria-label="Abrir menu">&#9776;</button>
+  <nav id="menu">
+    <a href="index.html">Início</a>
+    <a href="index.html#aulas">Aulas</a>
+    <a href="index.html#inovacoes">Inovações</a>
+    <a href="index.html#solucoes">Soluções</a>
+  </nav>
+</header>
+
+<div class="envoltorio">
+<main>
+  <h1>Área do dono — Robotic Nexus</h1>
+  <p>Tudo do dono do site num link só, senhor: o site, os logins dos alunos, o progresso e os painéis de controle.</p>
+
+  <div class="dono-aviso">
+    <p><strong>Como funciona:</strong> esta página é só de atalhos. Os dados dos alunos só abrem com o login Google do dono, nas telas oficiais do Firebase. A senha de aluno ninguém vê, nem o dono: ela fica protegida pelo Firebase. Guarde este endereço só para você.</p>
+  </div>
+
+  <h2>Atalhos do dono</h2>
+  <div class="dono-grade">
+    <a class="dono-cartao" href="index.html">
+      <small>Site</small>
+      <strong>Abrir o site</strong>
+      <span>Robotic Nexus, com as 7 aulas de Arduino.</span>
+    </a>
+    <a class="dono-cartao" href="login.html">
+      <small>Site</small>
+      <strong>Tela de login</strong>
+      <span>Onde o aluno entra ou cria a conta.</span>
+    </a>
+    <a class="dono-cartao" href="seguranca.html">
+      <small>Site</small>
+      <strong>Página de segurança</strong>
+      <span>Como a conta do aluno é protegida, em palavras simples.</span>
+    </a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/authentication/users" target="_blank" rel="noopener noreferrer">
+      <small>Alunos</small>
+      <strong>Logins dos alunos</strong>
+      <span>Nome e e-mail de quem criou conta. Sem senha, ninguém vê senha.</span>
+    </a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/firestore/databases/-default-/data" target="_blank" rel="noopener noreferrer">
+      <small>Alunos</small>
+      <strong>Progresso dos alunos</strong>
+      <span>O banco com as aulas concluídas de cada aluno.</span>
+    </a>
+    <a class="dono-cartao" href="https://console.firebase.google.com/project/robotic-nexus/overview" target="_blank" rel="noopener noreferrer">
+      <small>Controle</small>
+      <strong>Painel do Firebase</strong>
+      <span>O projeto Robotic Nexus no Google, plano gratuito Spark.</span>
+    </a>
+    <a class="dono-cartao" href="https://github.com/wallysso-bes/site-robotica" target="_blank" rel="noopener noreferrer">
+      <small>Controle</small>
+      <strong>Arquivos do site no GitHub</strong>
+      <span>Repositório site-robotica, onde ficam os arquivos do site.</span>
+    </a>
+  </div>
+
+  <h2>Resumo do dono</h2>
+  <div class="resumo">
+    <p><strong>Contas que mandam no site:</strong> GitHub <strong>wallysso-bes</strong> (arquivos do site) e Google <strong>saleswallysson52@gmail.com</strong> (logins e progresso no Firebase gratuito, sem cartão).</p>
+  </div>
+  <ul>
+    <li><strong>Segurança valendo:</strong> cada aluno só lê e grava o próprio progresso; tentar ler o de outro é bloqueado. Nenhuma senha ou chave secreta no código, só a configuração pública do Firebase.</li>
+    <li><strong>Cuidados:</strong> não apagar o repositório site-robotica nem o projeto Robotic Nexus do Firebase, porque derruba o site ou os logins. Manter a verificação em duas etapas na conta Google.</li>
+    <li><strong>Cópia de segurança:</strong> o site inteiro fica guardado em arquivo com o Jarvis (site-robotica-melhorado.zip). Guardar também no Google Drive ou no celular, se quiser uma cópia a mais.</li>
+    <li><strong>Aluno esqueceu a senha:</strong> ele usa "Esqueci a minha senha" na tela de login. O dono nunca pede nem recebe senha de aluno.</li>
+  </ul>
+
+  <h2>Planilha de controle do site</h2>
+  <div class="tabela-caixa">
+    <table>
+      <thead>
+        <tr><th>Parte do site</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Site no ar, celular e computador</td><td class="estado">Concluído</td></tr>
+        <tr><td>7 aulas de Arduino com código para copiar</td><td class="estado">Concluído</td></tr>
+        <tr><td>Login de verdade, conta para cada aluno</td><td class="estado">Ativado</td></tr>
+        <tr><td>Abrir o link vai direto para o login</td><td class="estado">Ativado</td></tr>
+        <tr><td>Banco de progresso dos alunos</td><td class="estado">Ativado</td></tr>
+        <tr><td>Cada aluno só acessa o próprio progresso</td><td class="estado">Ativado</td></tr>
+        <tr><td>Página de segurança para o aluno</td><td class="estado">Concluído</td></tr>
+        <tr><td>Cópia de segurança do site inteiro</td><td class="estado">Concluído</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Esta planilha é só o resumo do estado do site. Nome, e-mail e progresso de aluno ficam só nos painéis oficiais do Firebase, nos atalhos acima, e só abrem com o login Google do dono.</p>
+</main>
+</div>
+
+<footer>&copy; 2026 Robotic Nexus. Área do dono. <a href="seguranca.html">Segurança da sua conta</a></footer>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+<script src="conta.js"></script>
+</body>
+</html>
