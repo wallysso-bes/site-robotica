@@ -27,7 +27,7 @@ function atualizarTopo() {
   if (antigo) { antigo.remove(); }
   if (usuarioAtual) {
     link.textContent = "Olá, " + primeiroNome(usuarioAtual);
-    link.href = "login.html";
+    link.href = "login.html?conta=1";
     var sair = document.createElement("a");
     sair.id = "botao-sair";
     sair.href = "#";
@@ -94,6 +94,28 @@ function mensagemErro(erro) {
   return mensagens[codigo] || "Algo deu errado. Confira os dados e tente de novo.";
 }
 
+
+// Caminho pedido: abrir o link principal -> login -> aulas.
+// So redireciona quando o Firebase ja esta ativado (config preenchido).
+// Enquanto nao estiver, as aulas ficam abertas com o botao Entrar no topo,
+// para ninguem ficar preso numa tela que ainda nao cria conta.
+function paginaAtual() {
+  var caminho = window.location.pathname;
+  if (/login\.html$/.test(caminho)) { return "login"; }
+  if (/(^|\/)index\.html$/.test(caminho) || /\/$/.test(caminho)) { return "inicio"; }
+  return "outra";
+}
+
+function direcionar(usuario) {
+  var pagina = paginaAtual();
+  if (pagina === "inicio" && !usuario) {
+    window.location.replace("login.html");
+  } else if (pagina === "login" && usuario &&
+             window.location.search.indexOf("conta=1") === -1) {
+    window.location.replace("index.html#aulas");
+  }
+}
+
 function iniciarConta() {
   atualizarTopo();
   if (!loginConfigurado()) {
@@ -113,6 +135,7 @@ function iniciarConta() {
   firebase.auth().onAuthStateChanged(function (usuario) {
     usuarioAtual = usuario;
     atualizarTopo();
+    direcionar(usuario);
     if (usuario) { sincronizarProgresso(); }
     var caixaConta = document.getElementById("minha-conta");
     if (caixaConta) {
