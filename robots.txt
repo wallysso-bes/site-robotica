@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dono.html
+Disallow: /painel.html
+Sitemap: https://wallysso-bes.github.io/site-robotica/sitemap.xml

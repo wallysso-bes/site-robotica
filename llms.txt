@@ -1,0 +1,9 @@
+# Robotic Nexus
+> Site educacional gratuito de Arduino e robótica em português simples, criado por Wallysson Sales. 7 aulas: LED, botão e LED, sensor de luz, buzzer, servo motor, sensor ultrassônico e carrinho de robótica.
+- Início: https://wallysso-bes.github.io/site-robotica/
+- Aulas e temas: https://wallysso-bes.github.io/site-robotica/servicos.html
+- Blog/dicas: https://wallysso-bes.github.io/site-robotica/blog.html
+- Sobre: https://wallysso-bes.github.io/site-robotica/sobre.html
+- Termos de uso: https://wallysso-bes.github.io/site-robotica/termos.html
+- Contato: Instagram @walison18224 (https://www.instagram.com/walison18224/)
+- Horário: site online, aulas a qualquer hora. Sem pagamento neste site: as aulas são gratuitas.
